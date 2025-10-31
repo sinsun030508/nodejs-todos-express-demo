@@ -4,7 +4,7 @@ const db = require('./db');
 const bodyParser = require('body-parser');
 const methodOverride = require('method-override');
 
-const app = express();
+const app = express();//웹서버
 const PORT = 3000;
 
 app.set('view engine', 'ejs');

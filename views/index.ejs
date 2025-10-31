@@ -14,12 +14,15 @@
         <input type="text" name="title" placeholder="할 일을 입력하세요" required>
         <button type="submit">추가</button>
     </form>
+    <form action="/todos" method="post">
+        <input type="text" name="created_at" placeholder="2024-06-01 12:00:00" required>
+    </form>
 
     <!-- ✅ ToDo 목록 -->
     <ul>
         <% todos.forEach(todo => { %>
             <li class="<%= todo.completed ? 'completed' : '' %>">
-                <%= todo.title %>
+                <%= todo.title %><%= todo.created_at %>
                 <form action="/todos/<%= todo.id %>?_method=PUT" method="POST" style="display:inline;">
                     <button type="submit">✔ 완료</button>
                 </form>
@@ -27,6 +30,7 @@
                     <button type="submit">❌ 삭제</button>
                 </form>
             </li>
+
         <% }) %>
     </ul>
 </body>
